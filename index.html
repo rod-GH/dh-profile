@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DH Production CRM - Your Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+        }
+        .header {
+            background: #1a1a2e;
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .header a {
+            background: #4361ee;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .header a:hover {
+            background: #3a56d4;
+        }
+        iframe {
+            width: 100%;
+            height: calc(100vh - 56px);
+            border: none;
+        }
+        .error {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        .error h2 {
+            margin-bottom: 8px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎬 DH Production CRM</h1>
+        <a id="update-btn" href="#" style="display:none;">Update My Info</a>
+    </div>
+    <div id="content">
+        <iframe id="profile-frame" src=""></iframe>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const recordId = params.get('id');
+
+        if (recordId) {
+            const airtableUrl = "https://airtable.com/applS0gmIycdzg001/shrXY6CC7uORvkCsz?filterEquals_Record+ID=" + encodeURIComponent(recordId);
+            document.getElementById('profile-frame').src = airtableUrl;
+
+            // Uncomment and update the line below once you have your prefilled form URL pattern
+            // const formUrl = "YOUR_PREFILLED_FORM_URL_HERE";
+            // document.getElementById('update-btn').href = formUrl;
+            // document.getElementById('update-btn').style.display = 'inline-block';
+        } else {
+            document.getElementById('content').innerHTML = '<div class="error"><h2>Profile not found</h2><p>Please use the link provided in your email to view your profile.</p></div>';
+        }
+    </script>
+</body>
+</html>
